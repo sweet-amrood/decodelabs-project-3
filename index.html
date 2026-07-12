@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumen Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="js-body">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand-lockup">
+        <p class="brand-mark">Lumen</p>
+        <p class="brand-tagline js-status-line">Desk ready</p>
+      </div>
+      <nav class="app-nav" aria-label="Primary">
+        <button type="button" class="nav-btn js-nav-home is-active" data-view="home">Home</button>
+        <button type="button" class="nav-btn js-nav-board" data-view="board">Board</button>
+        <button type="button" class="nav-btn js-nav-gallery" data-view="gallery">Gallery</button>
+        <button type="button" class="nav-btn js-nav-activity" data-view="activity">Activity</button>
+        <button type="button" class="nav-btn js-nav-settings" data-view="settings">Settings</button>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="menu-toggle js-menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <span class="menu-toggle__bars" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="theme-toggle js-theme-toggle" aria-pressed="false" aria-label="Toggle dark mode">
+          <span class="theme-toggle__track" aria-hidden="true"></span>
+          <span class="theme-toggle__label js-theme-label">Light</span>
+        </button>
+      </div>
+    </header>
+
+    <nav id="mobile-menu" class="mobile-menu js-mobile-menu" aria-label="Mobile">
+      <p class="mobile-menu__title">Navigate</p>
+      <button type="button" class="mobile-menu__btn js-mobile-home" data-view="home">Home</button>
+      <button type="button" class="mobile-menu__btn js-mobile-board" data-view="board">Board</button>
+      <button type="button" class="mobile-menu__btn js-mobile-gallery" data-view="gallery">Gallery</button>
+      <button type="button" class="mobile-menu__btn js-mobile-activity" data-view="activity">Activity</button>
+      <button type="button" class="mobile-menu__btn js-mobile-settings" data-view="settings">Settings</button>
+      <p class="mobile-menu__hint"><kbd>1</kbd>–<kbd>5</kbd> switch views · <kbd>T</kbd> theme · <kbd>Esc</kbd> close</p>
+    </nav>
+    <div class="menu-backdrop js-menu-backdrop" hidden></div>
+
+    <div class="app-body">
+      <main id="main" class="app-main">
+        <section id="view-home" class="view js-view-home is-active" aria-labelledby="home-title" data-view="home">
+          <div class="hero">
+            <div class="hero__copy">
+              <h1 id="home-title" class="hero__title">Lumen</h1>
+              <p class="hero__lead">An interactive desk that listens to clicks, keys, focus, and system events — then mutates the page in real time.</p>
+              <div class="hero__actions">
+                <button type="button" class="btn btn--primary js-go-board">Open board</button>
+                <button type="button" class="btn btn--ghost js-pulse-btn">Pulse desk</button>
+              </div>
+            </div>
+            <div class="hero__meter js-energy-meter" aria-live="polite">
+              <p class="meter-label">Interaction energy</p>
+              <p class="meter-value js-energy-value">0</p>
+              <p class="meter-level js-energy-level">Warming up</p>
+              <div class="meter-bar js-energy-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="meter-bar__fill js-energy-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stat-row">
+            <article class="stat-card">
+              <h2 class="stat-card__label">Tiles</h2>
+              <p class="stat-card__value js-stat-tiles">0</p>
+            </article>
+            <article class="stat-card">
+              <h2 class="stat-card__label">Pinned</h2>
+              <p class="stat-card__value js-stat-pinned">0</p>
+            </article>
+            <article class="stat-card">
+              <h2 class="stat-card__label">Gallery frame</h2>
+              <p class="stat-card__value js-stat-gallery">1 / 4</p>
+            </article>
+            <article class="stat-card">
+              <h2 class="stat-card__label">Theme</h2>
+              <p class="stat-card__value js-stat-theme">Light</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="view-board" class="view js-view-board" aria-labelledby="board-title" data-view="board" hidden>
+          <div class="view-head">
+            <h1 id="board-title">Live board</h1>
+            <p>Click to select, double-click to pin, hover to preview. Build tiles below.</p>
+          </div>
+
+          <div class="board-layout">
+            <div class="panel">
+              <div class="panel__head">
+                <h2>Tiles</h2>
+                <p class="panel__hint">Data-driven list built with createElement.</p>
+              </div>
+              <ul class="tile-grid js-tile-grid" role="list"></ul>
+              <p class="empty-state js-empty-state">No tiles yet. Add one or press <kbd>N</kbd>.</p>
+              <div class="board-actions">
+                <button type="button" class="btn btn--ghost js-remove-tile" disabled>Remove selected</button>
+                <button type="button" class="btn btn--ghost js-reset-board">Reset board</button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel__head">
+                <h2 id="composer-title">Compose</h2>
+                <p class="panel__hint">Focus, type, blur — then submit.</p>
+              </div>
+              <form class="composer js-composer" novalidate>
+                <label class="field">
+                  <span class="field__label">Tile label</span>
+                  <input class="field__input js-tile-input" type="text" name="label" maxlength="48" autocomplete="off" placeholder="e.g. Morning sketch" required>
+                  <span class="field__hint js-focus-hint">Field idle</span>
+                </label>
+                <label class="field">
+                  <span class="field__label">Priority</span>
+                  <select class="field__input js-tile-priority">
+                    <option value="normal">Normal</option>
+                    <option value="high">High</option>
+                    <option value="low">Low</option>
+                  </select>
+                </label>
+                <div class="composer__row">
+                  <button type="submit" class="btn btn--primary js-add-tile">Add tile</button>
+                  <button type="button" class="btn btn--ghost js-clear-input">Clear</button>
+                </div>
+              </form>
+              <p class="live-feedback js-live-feedback" aria-live="polite"></p>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-gallery" class="view js-view-gallery" aria-labelledby="gallery-title" data-view="gallery" hidden>
+          <div class="view-head">
+            <h1 id="gallery-title">Mood gallery</h1>
+            <p>Browse frames with buttons or arrow keys when the gallery is focused.</p>
+          </div>
+          <div class="panel">
+            <div class="gallery js-gallery" tabindex="0" role="region" aria-label="Mood gallery">
+              <figure class="gallery__frame">
+                <img class="gallery__image js-gallery-image" src="" alt="" width="960" height="540">
+                <figcaption class="gallery__caption js-gallery-caption"></figcaption>
+              </figure>
+              <div class="gallery__controls">
+                <button type="button" class="btn btn--ghost js-gallery-prev">Previous</button>
+                <p class="gallery__index js-gallery-index">1 / 1</p>
+                <button type="button" class="btn btn--ghost js-gallery-next">Next</button>
+              </div>
+              <div class="gallery__thumbs js-gallery-thumbs" role="list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="view-activity" class="view js-view-activity" aria-labelledby="activity-title" data-view="activity" hidden>
+          <div class="view-head">
+            <h1 id="activity-title">Activity log</h1>
+            <p>Every IPO cycle appends a live entry. Double-click an entry to pin it in the log.</p>
+          </div>
+          <div class="panel">
+            <div class="activity-toolbar">
+              <button type="button" class="btn btn--ghost js-clear-activity">Clear log</button>
+              <p class="activity-count">Entries: <span class="js-activity-count">0</span></p>
+            </div>
+            <ol class="activity-list js-activity-list" reversed></ol>
+            <p class="empty-state js-activity-empty">No activity yet. Interact with the desk.</p>
+          </div>
+        </section>
+
+        <section id="view-settings" class="view js-view-settings" aria-labelledby="settings-title" data-view="settings" hidden>
+          <div class="view-head">
+            <h1 id="settings-title">Settings</h1>
+            <p>Persisted preferences and system signals.</p>
+          </div>
+          <div class="settings-grid">
+            <div class="panel">
+              <div class="panel__head">
+                <h2>Appearance</h2>
+                <p class="panel__hint">Theme state is saved to localStorage.</p>
+              </div>
+              <button type="button" class="btn btn--primary js-settings-theme">Toggle dark mode</button>
+              <p class="settings-note js-settings-theme-note">Current theme: Light</p>
+            </div>
+            <div class="panel">
+              <div class="panel__head">
+                <h2>Data</h2>
+                <p class="panel__hint">Clear persisted board, gallery, and energy.</p>
+              </div>
+              <button type="button" class="btn btn--ghost js-clear-storage">Clear saved data</button>
+              <p class="settings-note js-storage-note">Storage ready</p>
+            </div>
+            <div class="panel">
+              <div class="panel__head">
+                <h2>Desk pulse</h2>
+                <p class="panel__hint">Manual energy boost with visual transition.</p>
+              </div>
+              <button type="button" class="btn btn--primary js-settings-pulse">Pulse desk</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <aside class="sidebar panel" aria-labelledby="signal-title">
+        <div class="panel__head">
+          <h2 id="signal-title">System signals</h2>
+          <p class="panel__hint">Live environment readout.</p>
+        </div>
+        <dl class="signal-grid">
+          <div class="signal">
+            <dt>Active view</dt>
+            <dd class="js-active-view">Home</dd>
+          </div>
+          <div class="signal">
+            <dt>Viewport</dt>
+            <dd class="js-viewport-size">—</dd>
+          </div>
+          <div class="signal">
+            <dt>Last key</dt>
+            <dd class="js-last-key">—</dd>
+          </div>
+          <div class="signal">
+            <dt>Last action</dt>
+            <dd class="js-last-action">Page ready</dd>
+          </div>
+          <div class="signal">
+            <dt>Pinned tiles</dt>
+            <dd class="js-pinned-count">0</dd>
+          </div>
+          <div class="signal">
+            <dt>Energy band</dt>
+            <dd class="js-energy-band">Low</dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+
+    <footer class="app-footer">
+      <p class="js-footer-year">Lumen Desk</p>
+      <p>Vanilla DOM · IPO loop · localStorage</p>
+    </footer>
+  </div>
+
+  <div class="toast js-toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
